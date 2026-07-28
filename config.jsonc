@@ -127,7 +127,13 @@
         {
             "type": "terminal",
             "format": "Terminal:  {pretty-name} {version}",
-            "key": "└ └",
+            "key": "│ ├",
+            "keyColor": "blue"
+        },
+        {
+            "type": "terminalfont",
+            "format": "Font:      {name} ({size}pt)",
+            "key": "└ └",
             "keyColor": "blue"
         },
         {
@@ -152,13 +158,13 @@
             "type": "weather",
             "timeout": 2000,
             "outputFormat": "%c%t+-+%C+(%l)",
+            "format": "lua:local args=...;return (args.result:gsub('%s%s+', ' '))",
             "key": "  Weather",
             "keyColor": "magenta"
         },
         {
-            "type": "colors",
-            "paddingLeft": 42,
-            "symbol": "circle"
+            "type": "custom",
+            "format": "                                          \u001b[38;5;3m󰮯 \u001b[38;5;8m󰊠 \u001b[38;5;7m󰊠 \u001b[38;5;6m󰊠 \u001b[38;5;5m󰊠 \u001b[38;5;4m󰊠 \u001b[38;5;2m󰊠 \u001b[38;5;1m󰊠"
         },
         {
             "type": "custom",

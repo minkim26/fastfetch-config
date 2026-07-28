@@ -22,7 +22,7 @@ fastfetch
 
 ## Notable bits
 
-RAM, disk, and battery each run a `lua:` format ([docs](https://github.com/fastfetch-cli/fastfetch/wiki/Format-String-Guide#lua)) so the percentage number is colored to match its bar, not just the bar itself:
+fastfetch's `percent` thresholds only color the bar, not the number next to it. RAM, disk, and battery each fix that with a `lua:` format ([docs](https://github.com/fastfetch-cli/fastfetch/wiki/Format-String-Guide#lua)) that colors the number to match:
 
 ```
 RAM:  [ ■■■■■■■- ] 24.94 GiB / 32.00 GiB (78%)
@@ -34,13 +34,15 @@ Battery also shows live temperature and falls back to `(Charging)` when there's 
 Power:[ ■■■■■■■■ ] 100% (Charging) - 31.8°C
 ```
 
-Weather adds the condition emoji through a wttr.in `outputFormat` override, with a short `timeout` so it fails fast offline:
+Weather pulls the condition emoji through a wttr.in `outputFormat` override and times out fast when offline. wttr.in's condition text sometimes comes back with a trailing space and sometimes doesn't, so another `lua:` format collapses the extra whitespace:
 
 ```
 Weather: ☁️ +63°F - Overcast (Gresham, Oregon, US)
 ```
 
-Labels in the Software section (`Kernel:`, `Local IP:`, etc.) are padded to line up.
+Software labels (`Kernel:`, `Local IP:`, etc.) are padded to a common width so the values line up. Terminal font comes from fastfetch's `terminalfont` module, which reads it straight from Ghostty, Kitty, iTerm2, and a few others.
+
+The bottom row trades the default circles for a Pac-Man icon followed by dots, using the same `38;5;N` palette-index codes fastfetch's own `colors` module uses. It still follows your terminal theme rather than a fixed set of colors.
 
 ## Credits
 
